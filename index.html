@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B2545">
+<title>BARKAS+ — Pendataan Sparepart Ex-Service INDOPAKET 2026</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Auth Container (shown when not logged in) -->
+<div id="auth-container"></div>
+
+<!-- Main App (hidden until authenticated) -->
+<div class="app" id="app" style="display:none;">
+
+<!-- ════════════════ SIDEBAR ════════════════ -->
+<div class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-mark">SX</div>
+    <div>
+      <div class="sb-name">BARKAS+</div>
+      <div class="sb-ver-txt">Ex-Service Management v2.0</div>
+    </div>
+  </div>
+  <div class="sb-org">
+    <div class="sb-org-name">🏢 INDOPAKET</div>
+    <div class="sb-org-sub">Pendataan Sparepart 2026</div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-sec">Menu Utama</div>
+    <div class="nav-item active" data-page="dashboard"><span class="nav-ico">🏠</span>Dashboard<span class="nav-badge" id="nb-total">0</span></div>
+    <div class="nav-item" data-page="pendataan"><span class="nav-ico">📋</span>Pendataan Sparepart<span class="nav-badge" id="nb-pend">0</span></div>
+    <div class="nav-item" data-page="inventori"><span class="nav-ico">📦</span>Inventori & Stok</div>
+    <div class="nav-item" data-page="penjualan"><span class="nav-ico">🛒</span>Layak Jual<span class="nav-badge" id="nb-layak">0</span></div>
+    <div class="sb-sec">Referensi</div>
+    <div class="nav-item" data-page="cabang"><span class="nav-ico">🏪</span>Data per Cabang</div>
+    <div class="nav-item" data-page="laporan"><span class="nav-ico">📊</span>Laporan</div>
+    <div class="sb-sec">Tools</div>
+    <div class="nav-item" data-action="add-part" data-require-action="create_sparepart"><span class="nav-ico">➕</span>Input Sparepart Baru</div>
+    <div class="nav-item" data-action="import-csv" data-require-action="create_sparepart"><span class="nav-ico">📤</span>Import CSV</div>
+    <div class="nav-item" data-action="export-csv"><span class="nav-ico">⬇️</span>Export CSV</div>
+    <div class="nav-item" data-action="print"><span class="nav-ico">🖨️</span>Cetak Laporan</div>
+    <div class="sb-sec">Akun</div>
+    <div id="sb-user-info" style="padding:4px 10px 8px;"></div>
+    <div class="nav-item" onclick="handleLogout()"><span class="nav-ico">🚪</span>Logout</div>
+  </div>
+  <div class="sb-bottom">
+    <div class="sb-stat" id="sb-stat-mini"></div>
+    <div class="sb-footer-txt">BARKAS+ v2.0 · Supabase</div>
+  </div>
+</div>
+
+<!-- ════════════════ MAIN ════════════════ -->
+<div class="main">
+<div class="topbar">
+  <div class="tb-left">
+    <div class="tb-title" id="topTitle">Dashboard</div>
+    <div class="tb-bread" id="topBread">BARKAS+ · Indopaket 2026 / Dashboard</div>
+  </div>
+  <div class="search-box">
+    <span style="color:var(--text3);font-size:13px;">🔍</span>
+    <input type="text" placeholder="Cari PJPP, nama part, nopol..." id="gSearch">
+  </div>
+  <button class="btn btn-ghost btn-sm" data-action="export-csv">⬇ CSV</button>
+  <button class="btn btn-primary" data-action="add-part" data-require-action="create_sparepart">+ Tambah Sparepart</button>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<div class="page active" id="page-dashboard">
+  <div class="stats s5 mb13" id="ds-stats"></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">Semua Data Sparepart Ex-Service</div><div class="card-sub">Update terbaru dari database</div></div>
+        <button class="btn btn-ghost btn-sm" data-page="pendataan">Semua →</button>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>No. PJPP</th><th>Sparepart</th><th>Nopol</th><th>Jenis</th><th>Kondisi</th><th>Cabang</th></tr></thead>
+        <tbody id="ds-recent"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Kondisi Sparepart</div><div class="card-sub">Distribusi layak jual vs rusak</div></div>
+      <div class="card-body" id="ds-kondisi-chart"></div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Per Cabang</div></div>
+      <div class="card-body" id="ds-cabang-chart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Per Kategori</div></div>
+      <div class="card-body" id="ds-kat-chart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Per Jenis Kendaraan</div></div>
+      <div class="card-body" id="ds-jenis-chart"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PENDATAAN ═══════════════ -->
+<div class="page" id="page-pendataan">
+  <div class="ph">
+    <div>
+      <div class="ph-title">Pendataan Sparepart Ex-Service</div>
+      <div class="ph-sub">INDOPAKET 2026 — <span id="pend-cnt" style="font-weight:700;color:var(--blue);">0 record</span></div>
+    </div>
+    <div class="ph-actions">
+      <button class="btn btn-ghost btn-sm" data-action="export-csv">⬇ Export CSV</button>
+      <button class="btn btn-ghost btn-sm" data-action="print">🖨 Print</button>
+      <button class="btn btn-primary" data-action="add-part">+ Tambah</button>
+    </div>
+  </div>
+  <div class="fbar">
+    <select class="fsel" id="pf-kondisi">
+      <option value="">Semua Kondisi</option>
+      <option>LAYAK JUAL</option><option>RUSAK</option>
+    </select>
+    <select class="fsel" id="pf-kat">
+      <option value="">Semua Kategori</option>
+      <option>Ban</option><option>Filter & Oli</option><option>Rem & Kampas</option>
+      <option>Transmisi</option><option>Mesin</option><option>Elektrikal</option><option>Others</option>
+    </select>
+    <select class="fsel" id="pf-cabang">
+      <option value="">Semua Cabang</option>
+      <option>SPI RANGKASBITUNG</option><option>IGR CIPUTAT</option><option>IGR CIKOKOL</option>
+    </select>
+    <select class="fsel" id="pf-jenis">
+      <option value="">Semua Jenis</option>
+      <option>ENGKEL</option><option>BLIND VAN</option><option>L300</option><option>DOUBLE</option>
+    </select>
+    <input type="text" class="finput" placeholder="Cari nama / PJPP / nopol..." id="pf-search">
+    <span class="fcnt" id="pf-cnt">0 data</span>
+  </div>
+  <div class="card"><div class="tw">
+    <table>
+      <thead><tr>
+        <th>No</th><th>No. PJPP</th><th>Cabang</th><th>Tgl Lepas</th>
+        <th>Nama Sparepart</th><th>Kategori</th><th>Nopol</th>
+        <th>Kode</th><th>Jenis Kendaraan</th><th>Kondisi</th>
+        <th>Lokasi Simpan</th><th>Aksi</th>
+      </tr></thead>
+      <tbody id="pend-tbody"></tbody>
+    </table>
+  </div></div>
+</div>
+
+<!-- ═══════════════ INVENTORI ═══════════════ -->
+<div class="page" id="page-inventori">
+  <div class="ph">
+    <div><div class="ph-title">Inventori Sparepart</div><div class="ph-sub">Ringkasan stok per kategori, cabang, dan kondisi</div></div>
+    <div class="ph-actions"><button class="btn btn-primary" data-action="add-part">+ Input Stok</button></div>
+  </div>
+  <div class="stats s4 mb13" id="inv-stats"></div>
+  <div class="grid2">
+    <div class="card mb13">
+      <div class="card-head"><div class="card-title">Stok per Kategori</div></div>
+      <div class="tw"><table>
+        <thead><tr><th>Kategori</th><th>Total</th><th>Layak Jual</th><th>Rusak</th><th>% Layak</th></tr></thead>
+        <tbody id="inv-kat-tb"></tbody>
+      </table></div>
+    </div>
+    <div class="card mb13">
+      <div class="card-head"><div class="card-title">Stok per Cabang</div></div>
+      <div class="tw"><table>
+        <thead><tr><th>Cabang</th><th>Total</th><th>Layak Jual</th><th>Rusak</th></tr></thead>
+        <tbody id="inv-cab-tb"></tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div class="card-title">Distribusi per Jenis Kendaraan</div></div>
+    <div class="card-body" id="inv-jenis-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ PENJUALAN ═══════════════ -->
+<div class="page" id="page-penjualan">
+  <div class="ph">
+    <div><div class="ph-title">Sparepart Layak Jual</div><div class="ph-sub">Daftar sparepart kondisi LAYAK JUAL siap dipasarkan</div></div>
+    <div class="ph-actions">
+      <button class="btn btn-teal" onclick="document.getElementById('addSaleModal').classList.add('open')">+ Buat Order Jual</button>
+    </div>
+  </div>
+  <div class="stats s3 mb13" id="sal-stats"></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Daftar Layak Jual</div><div class="card-sub">Unit siap ditransaksikan</div></div>
+      <div class="tw"><table>
+        <thead><tr><th>No. PJPP</th><th>Sparepart</th><th>Kategori</th><th>Nopol</th><th>Jenis</th><th>Cabang</th><th>Aksi</th></tr></thead>
+        <tbody id="sal-tb"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Pipeline Order</div></div>
+      <div class="card-body" id="sal-pipeline"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CABANG ═══════════════ -->
+<div class="page" id="page-cabang">
+  <div class="ph">
+    <div><div class="ph-title">Data per Cabang</div><div class="ph-sub">3 Cabang aktif — SPI Rangkasbitung · IGR Ciputat · IGR Cikokol</div></div>
+  </div>
+  <div id="cabang-cards"></div>
+</div>
+
+<!-- ═══════════════ LAPORAN ═══════════════ -->
+<div class="page" id="page-laporan">
+  <div class="ph">
+    <div><div class="ph-title">Laporan & Analitik</div><div class="ph-sub">Ringkasan komprehensif pendataan sparepart ex-service INDOPAKET 2026</div></div>
+    <div class="ph-actions">
+      <button class="btn btn-ghost btn-sm" data-action="export-csv">⬇ Export CSV</button>
+      <button class="btn btn-ghost btn-sm" data-action="print">🖨 Cetak</button>
+    </div>
+  </div>
+  <div class="stats s4 mb13" id="lap-stats"></div>
+  <div class="grid2">
+    <div class="card mb13">
+      <div class="card-head"><div class="card-title">Rekap per Kategori & Cabang</div></div>
+      <div class="tw"><table>
+        <thead><tr><th>Kategori</th><th>Total</th><th>Layak Jual</th><th>Rusak</th><th>% Layak</th><th>Cabang</th></tr></thead>
+        <tbody id="lap-rekap-tb"></tbody>
+      </table></div>
+    </div>
+    <div class="card mb13">
+      <div class="card-head"><div class="card-title">Tren Masuk per Bulan</div></div>
+      <div class="card-body">
+        <div id="lap-chart"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">Tabel Lengkap — Semua Data Sparepart</div><div class="card-sub">INDOPAKET 2026</div></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>No</th><th>No. PJPP</th><th>Cabang</th><th>Tgl Lepas</th><th>Nama Sparepart</th><th>Kategori</th><th>Nopol</th><th>Kode</th><th>Jenis Kendaraan</th><th>Kondisi</th><th>Lokasi</th></tr></thead>
+      <tbody id="lap-full-tb"></tbody>
+    </table></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ════════ MODAL: TAMBAH SPAREPART ════════ -->
+<div class="modal-ov" id="addPartModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="modal-title">Input Sparepart Ex-Service</div><div class="modal-sub">Tambah data sparepart baru berdasarkan PJPP</div></div>
+      <button class="modal-x" data-close-modal="addPartModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fsec">
+        <div class="fsec-title">Referensi PJPP & Kendaraan</div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">No. PJPP <span>*</span></label>
+            <input type="text" class="fctl" id="fm-pjpp" placeholder="Contoh: 347/PJPPU/DMS/III/2026">
+          </div>
+          <div class="fg"><label class="flabel">Tanggal Lepas <span>*</span></label>
+            <input type="date" class="fctl" id="fm-tgl">
+          </div>
+        </div>
+        <div class="frow fr3">
+          <div class="fg"><label class="flabel">Cabang <span>*</span></label>
+            <select class="fctl" id="fm-cabang">
+              <option value="">— Pilih Cabang —</option>
+              <option>SPI RANGKASBITUNG</option><option>IGR CIPUTAT</option><option>IGR CIKOKOL</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Nopol Kendaraan <span>*</span></label>
+            <input type="text" class="fctl" id="fm-nopol" placeholder="B 9308 UXD">
+          </div>
+          <div class="fg"><label class="flabel">Kode Jenis</label>
+            <select class="fctl" id="fm-jenis-short">
+              <option value="">— Pilih —</option>
+              <option value="CDE">CDE</option><option value="CDD">CDD</option>
+              <option value="BV">BV</option><option value="L300">L300</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">Jenis Kendaraan Lengkap</label>
+            <input type="text" class="fctl" id="fm-jenis-long" placeholder="ENGKEL / BLIND VAN / DOUBLE / L300">
+          </div>
+          <div class="fg"><label class="flabel">Lokasi Penyimpanan</label>
+            <input type="text" class="fctl" id="fm-lokasi" placeholder="Contoh: IGR CIPUTAT">
+          </div>
+        </div>
+      </div>
+      <div class="fsec">
+        <div class="fsec-title">Data Sparepart</div>
+        <div class="frow fr1"><div class="fg"><label class="flabel">Nama Sparepart <span>*</span></label>
+          <input type="text" class="fctl" id="fm-nama" placeholder="Contoh: BAN LUAR R-15, KTB OIL FILTER, AKI CANTER...">
+        </div></div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">Kategori <span>*</span></label>
+            <select class="fctl" id="fm-kat">
+              <option>Ban</option><option>Filter & Oli</option><option>Rem & Kampas</option>
+              <option>Transmisi</option><option>Mesin</option><option>Elektrikal</option><option>Others</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Kondisi <span>*</span></label>
+            <select class="fctl" id="fm-kondisi">
+              <option>LAYAK JUAL</option><option>RUSAK</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow fr1"><div class="fg"><label class="flabel">Keterangan</label>
+          <textarea class="fctl" id="fm-ket" placeholder="Catatan kondisi, alasan penggantian, catatan mekanik..."></textarea>
+        </div></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close-modal="addPartModal">Batal</button>
+      <button class="btn btn-primary" id="btn-save-part">💾 Simpan Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MODAL: ORDER JUAL ════════ -->
+<div class="modal-ov" id="addSaleModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="modal-title">Buat Order Penjualan</div><div class="modal-sub">Transaksi sparepart ex-service kondisi layak jual</div></div>
+      <button class="modal-x" data-close-modal="addSaleModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fsec">
+        <div class="fsec-title">Sparepart yang Dijual</div>
+        <div class="frow fr1"><div class="fg"><label class="flabel">Pilih Sparepart <span>*</span></label>
+          <select class="fctl" id="sale-part">
+            <option value="">— Pilih sparepart layak jual —</option>
+          </select>
+        </div></div>
+        <div class="frow fr3">
+          <div class="fg"><label class="flabel">No. PJPP Asal</label><input type="text" class="fctl fctl-ro" id="sale-pjpp" readonly></div>
+          <div class="fg"><label class="flabel">Kondisi</label><input type="text" class="fctl fctl-ro" id="sale-kondisi" readonly></div>
+          <div class="fg"><label class="flabel">Cabang Asal</label><input type="text" class="fctl fctl-ro" id="sale-cabang" readonly></div>
+        </div>
+      </div>
+      <div class="fsec">
+        <div class="fsec-title">Data Pembeli & Transaksi</div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">Nama Pembeli <span>*</span></label>
+            <input type="text" class="fctl" id="sale-buyer" placeholder="Nama pelanggan / mitra bengkel">
+          </div>
+          <div class="fg"><label class="flabel">Tipe Pembeli</label>
+            <select class="fctl" id="sale-type">
+              <option>Pelanggan Umum</option><option>Mitra Bengkel</option><option>Internal</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">Harga Jual (Rp) <span>*</span></label>
+            <input type="number" class="fctl" id="sale-harga" placeholder="0">
+          </div>
+          <div class="fg"><label class="flabel">Tanggal Penjualan</label>
+            <input type="date" class="fctl" id="sale-tgl">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close-modal="addSaleModal">Batal</button>
+      <button class="btn btn-teal" id="btn-save-sale">📤 Buat Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER DETAIL -->
+<div class="drawer-ov" id="dOv"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="drawer-title" id="dr-title">Detail Sparepart</div>
+    <div class="drawer-sub" id="dr-sub">—</div>
+  </div>
+  <div class="drawer-body">
+    <div class="dsec">
+      <div class="dsec-title">Informasi Lengkap</div>
+      <div class="info-grid" id="dr-info"></div>
+    </div>
+    <div class="dsec">
+      <div class="dsec-title">Kendaraan</div>
+      <div id="dr-kendaraan"></div>
+    </div>
+    <div class="dsec">
+      <div class="dsec-title">Keterangan</div>
+      <div id="dr-ket" style="font-size:12px;color:var(--text2);line-height:1.7;"></div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-teal btn-sm" id="dr-btn-jual" data-require-action="create_order">🛒 Buat Order Jual</button>
+    <button class="btn btn-ghost btn-sm">🔖 Print Label</button>
+    <button class="btn btn-ghost btn-sm" id="dr-btn-edit" data-require-action="edit_sparepart">✏️ Edit</button>
+    <button class="btn btn-danger btn-sm" id="dr-btn-delete" data-require-action="delete_sparepart">🗑 Hapus</button>
+  </div>
+</div>
+
+<!-- ════════ MODAL: EDIT SPAREPART ════════ -->
+<div class="modal-ov" id="editPartModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="modal-title">Edit Sparepart</div><div class="modal-sub">Perbarui data sparepart</div></div>
+      <button class="modal-x" data-close-modal="editPartModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="ed-id">
+      <div class="fsec">
+        <div class="fsec-title">Referensi PJPP & Kendaraan</div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">No. PJPP <span>*</span></label>
+            <input type="text" class="fctl" id="ed-pjpp">
+          </div>
+          <div class="fg"><label class="flabel">Tanggal Lepas</label>
+            <input type="date" class="fctl" id="ed-tgl">
+          </div>
+        </div>
+        <div class="frow fr3">
+          <div class="fg"><label class="flabel">Cabang</label>
+            <select class="fctl" id="ed-cabang">
+              <option value="">— Pilih Cabang —</option>
+              <option>SPI RANGKASBITUNG</option><option>IGR CIPUTAT</option><option>IGR CIKOKOL</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Nopol Kendaraan</label>
+            <input type="text" class="fctl fctl-ro" id="ed-nopol" readonly>
+          </div>
+          <div class="fg"><label class="flabel">Kode Jenis</label>
+            <select class="fctl" id="ed-jenis-short">
+              <option value="">— Pilih —</option>
+              <option value="CDE">CDE</option><option value="CDD">CDD</option>
+              <option value="BV">BV</option><option value="L300">L300</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">Jenis Kendaraan Lengkap</label>
+            <input type="text" class="fctl" id="ed-jenis-long">
+          </div>
+          <div class="fg"><label class="flabel">Lokasi Penyimpanan</label>
+            <input type="text" class="fctl" id="ed-lokasi">
+          </div>
+        </div>
+      </div>
+      <div class="fsec">
+        <div class="fsec-title">Data Sparepart</div>
+        <div class="frow fr1"><div class="fg"><label class="flabel">Nama Sparepart <span>*</span></label>
+          <input type="text" class="fctl" id="ed-nama">
+        </div></div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">Kategori</label>
+            <select class="fctl" id="ed-kat">
+              <option>Ban</option><option>Filter & Oli</option><option>Rem & Kampas</option>
+              <option>Transmisi</option><option>Mesin</option><option>Elektrikal</option><option>Others</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Kondisi</label>
+            <select class="fctl" id="ed-kondisi">
+              <option>LAYAK JUAL</option><option>RUSAK</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow fr1"><div class="fg"><label class="flabel">Keterangan</label>
+          <textarea class="fctl" id="ed-ket"></textarea>
+        </div></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close-modal="editPartModal">Batal</button>
+      <button class="btn btn-primary" id="btn-save-edit">💾 Simpan Perubahan</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ════════ MODAL: BULK IMPORT ════════ -->
+<div class="modal-ov" id="importModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="modal-title">Import Data dari CSV</div><div class="modal-sub">Upload file CSV untuk menambah data sparepart secara massal</div></div>
+      <button class="modal-x" data-close-modal="importModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fsec">
+        <div class="fsec-title">File CSV</div>
+        <div class="frow fr1">
+          <div class="fg">
+            <label class="flabel">Pilih File <span>*</span></label>
+            <input type="file" class="fctl" id="import-file" accept=".csv,.txt,.tsv" style="padding:6px 12px;height:auto;">
+          </div>
+        </div>
+        <div id="import-preview" style="margin-top:8px;"></div>
+      </div>
+      <div class="fsec">
+        <div class="fsec-title">Format yang Didukung</div>
+        <div style="font-size:11px;color:var(--text3);line-height:1.8;">
+          File CSV dengan kolom (urutan bebas):<br>
+          <code style="background:var(--surface2);padding:1px 5px;border-radius:3px;font-size:10px;">No PJPP, Nama Sparepart, Kategori, Kondisi, Tanggal Lepas, Nopol, Jenis Mobil, Jenis Mobil (Lengkap), Cabang, Lokasi Penyimpanan, Keterangan</code>
+          <br><br>
+          Delimiter: koma, semicolon, atau tab. Encoding: UTF-8.
+        </div>
+      </div>
+      <div id="import-progress"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close-modal="importModal">Tutup</button>
+      <button class="btn btn-primary" id="btn-import">📥 Mulai Import</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

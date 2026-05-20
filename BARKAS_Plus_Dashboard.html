@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BARKAS+ — Pendataan Sparepart Ex-Service INDOPAKET 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B2545;--navy2:#1A3A6B;
+  --blue:#1D6FD8;--blue2:#3B8EEA;--blue3:#EBF3FD;
+  --teal:#0D9373;--teal2:#16C09A;--teal3:#E0F7F3;
+  --amber:#C97E0A;--amber2:#F5A623;--amber3:#FEF3C7;
+  --red:#C62828;--red2:#EF5350;--red3:#FEECEC;
+  --purple:#5C35C9;--purple3:#EEEBFD;
+  --green:#166534;--green3:#DCFCE7;
+  --orange:#D4500A;--orange3:#FEF0E8;
+  --bg:#EEF2F8;--surface:#FFF;--surface2:#F5F7FB;
+  --border:#DDE3EE;--border2:#C8D0E0;
+  --text:#0B2545;--text2:#3D4F6E;--text3:#7A8CAB;--text4:#A8B6CC;
+  --font:'Plus Jakarta Sans',sans-serif;--head:'Syne',sans-serif;
+  --r:8px;--r2:12px;--r3:16px;
+  --sh:0 1px 3px rgba(11,37,69,.06),0 4px 12px rgba(11,37,69,.04);
+  --sh2:0 4px 20px rgba(11,37,69,.10);
+  --sh3:0 20px 60px rgba(11,37,69,.18);
+}
+html,body{height:100%;overflow:hidden;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13px;}
+.app{display:flex;height:100vh;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:232px;min-width:232px;background:var(--navy);display:flex;flex-direction:column;}
+.sb-logo{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:10px;}
+.sb-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue2),var(--blue));display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:14px;font-weight:800;color:#fff;flex-shrink:0;}
+.sb-name{font-family:var(--head);font-size:15px;font-weight:800;color:#fff;line-height:1.2;}
+.sb-ver-txt{font-size:9px;color:rgba(255,255,255,.3);margin-top:1px;}
+.sb-org{margin:10px 10px 0;padding:9px 11px;background:rgba(255,255,255,.06);border-radius:var(--r2);}
+.sb-org-name{font-size:11.5px;color:rgba(255,255,255,.88);font-weight:700;}
+.sb-org-sub{font-size:9.5px;color:rgba(255,255,255,.35);margin-top:2px;}
+.sb-nav{padding:10px;flex:1;overflow-y:auto;}
+.sb-sec{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.22);padding:10px 8px 5px;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:var(--r2);cursor:pointer;color:rgba(255,255,255,.48);font-size:12px;font-weight:500;transition:all .15s;margin-bottom:2px;}
+.nav-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.88);}
+.nav-item.active{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(29,111,216,.35);}
+.nav-ico{font-size:14px;width:18px;text-align:center;flex-shrink:0;}
+.nav-badge{margin-left:auto;background:rgba(255,255,255,.18);color:#fff;font-size:9px;font-weight:700;border-radius:8px;padding:1px 7px;}
+.sb-bottom{padding:10px 10px 12px;border-top:1px solid rgba(255,255,255,.07);}
+.sb-stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;}
+.sb-stat-item{background:rgba(255,255,255,.06);border-radius:7px;padding:7px 8px;text-align:center;}
+.sb-stat-val{font-family:var(--head);font-size:16px;font-weight:800;color:#fff;}
+.sb-stat-lbl{font-size:8.5px;color:rgba(255,255,255,.35);margin-top:1px;}
+.sb-footer-txt{font-size:9px;color:rgba(255,255,255,.2);text-align:center;}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;height:56px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.tb-left{flex:1;}
+.tb-title{font-family:var(--head);font-size:16px;font-weight:700;color:var(--navy);line-height:1.2;}
+.tb-bread{font-size:10px;color:var(--text3);}
+.search-box{display:flex;align-items:center;gap:7px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:0 12px;height:34px;width:250px;transition:border-color .15s;}
+.search-box:focus-within{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(59,142,234,.08);}
+.search-box input{border:none;background:transparent;font-family:var(--font);font-size:12px;color:var(--text);outline:none;width:100%;}
+.search-box input::placeholder{color:var(--text4);}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:0 14px;height:34px;border-radius:9px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .15s;white-space:nowrap;}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(29,111,216,.28);}
+.btn-primary:hover{background:#1861C4;}
+.btn-primary:active{transform:scale(.98);}
+.btn-teal{background:var(--teal);color:#fff;}
+.btn-teal:hover{background:#0a7a60;}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border2);}
+.btn-ghost:hover{background:var(--surface2);}
+.btn-danger{background:var(--red);color:#fff;}
+.btn-danger:hover{background:#b71c1c;}
+.btn-sm{height:28px;padding:0 11px;font-size:11px;border-radius:7px;}
+.btn-xs{height:24px;padding:0 8px;font-size:10.5px;border-radius:6px;}
+
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;padding:18px 20px;}
+.page{display:none;}.page.active{display:block;}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;gap:12px;}
+.ph-title{font-family:var(--head);font-size:18px;font-weight:700;color:var(--navy);}
+.ph-sub{font-size:11.5px;color:var(--text3);margin-top:3px;}
+.ph-actions{display:flex;gap:7px;align-items:center;flex-shrink:0;}
+
+/* ── STAT CARDS ── */
+.stats{display:grid;gap:12px;margin-bottom:16px;}
+.s5{grid-template-columns:repeat(5,1fr);}
+.s4{grid-template-columns:repeat(4,1fr);}
+.s3{grid-template-columns:repeat(3,1fr);}
+.stat-card{background:var(--surface);border-radius:var(--r3);padding:14px 16px;border:1px solid var(--border);box-shadow:var(--sh);position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s;}
+.stat-card:hover{box-shadow:var(--sh2);transform:translateY(-1px);}
+.sc-bar{position:absolute;top:0;right:0;bottom:0;width:4px;border-radius:0 var(--r3) var(--r3) 0;}
+.sc-blue .sc-bar{background:var(--blue);}
+.sc-teal .sc-bar{background:var(--teal);}
+.sc-red .sc-bar{background:var(--red2);}
+.sc-amber .sc-bar{background:var(--amber2);}
+.sc-purple .sc-bar{background:var(--purple);}
+.sc-green .sc-bar{background:#16a34a;}
+.sc-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:8px;}
+.ico-b{background:var(--blue3);} .ico-t{background:var(--teal3);} .ico-r{background:var(--red3);}
+.ico-a{background:var(--amber3);} .ico-p{background:var(--purple3);} .ico-g{background:var(--green3);}
+.sc-label{font-size:10.5px;color:var(--text3);font-weight:500;margin-bottom:2px;}
+.sc-val{font-family:var(--head);font-size:24px;font-weight:700;color:var(--text);line-height:1;margin-bottom:4px;}
+.sc-meta{font-size:10.5px;color:var(--text3);}
+.up{color:var(--teal);font-weight:600;} .dn{color:var(--red2);font-weight:600;}
+
+/* ── CARD ── */
+.card{background:var(--surface);border-radius:var(--r3);border:1px solid var(--border);box-shadow:var(--sh);overflow:hidden;}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);}
+.card-title{font-size:13px;font-weight:700;color:var(--navy);}
+.card-sub{font-size:10.5px;color:var(--text3);margin-top:2px;}
+.card-body{padding:13px 16px;}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:13px;margin-bottom:13px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:13px;}
+.mb13{margin-bottom:13px;}
+
+/* ── TABLE ── */
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead th{font-size:9.5px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;padding:9px 12px;text-align:left;background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody td{padding:10px 12px;font-size:11.5px;color:var(--text2);border-bottom:1px solid var(--border);vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr.clickable{cursor:pointer;transition:background .1s;}
+tbody tr.clickable:hover td{background:var(--surface2);}
+.td-bold{color:var(--text);font-weight:600;}
+.td-mono{font-family:monospace;font-size:10.5px;color:var(--blue);font-weight:700;}
+.td-price{color:var(--teal);font-weight:700;}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;border-radius:5px;padding:2px 8px;white-space:nowrap;}
+.bd{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.b-layak{background:#E0F7F3;color:#065F50;} .b-layak .bd{background:#0D9373;}
+.b-rusak{background:#FEECEC;color:#7F1D1D;} .b-rusak .bd{background:#EF5350;}
+.b-baik{background:#EBF3FD;color:#1D3A6B;} .b-baik .bd{background:#3B8EEA;}
+.b-terjual{background:#EEF2FF;color:#312E81;} .b-terjual .bd{background:#6366F1;}
+.b-approval{background:#FEF3C7;color:#78350F;} .b-approval .bd{background:#F59E0B;}
+.b-kat{background:var(--surface2);color:var(--text2);border:1px solid var(--border);}
+.b-cab{background:var(--purple3);color:#3d2580;}
+.b-jenis{background:var(--amber3);color:#78350F;}
+
+/* ── FILTER BAR ── */
+.fbar{display:flex;align-items:center;gap:7px;margin-bottom:13px;flex-wrap:wrap;}
+.fsel{border:1px solid var(--border2);border-radius:8px;padding:0 10px;height:32px;font-family:var(--font);font-size:11.5px;color:var(--text2);background:var(--surface);outline:none;cursor:pointer;}
+.fsel:focus{border-color:var(--blue2);}
+.finput{border:1px solid var(--border2);border-radius:8px;padding:0 10px;height:32px;width:180px;font-family:var(--font);font-size:11.5px;color:var(--text);background:var(--surface);outline:none;}
+.finput:focus{border-color:var(--blue2);}
+.fcnt{margin-left:auto;font-size:11px;color:var(--text3);background:var(--surface2);padding:4px 10px;border-radius:6px;border:1px solid var(--border);}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:2px;background:var(--surface2);border-radius:9px;padding:3px;margin-bottom:13px;width:fit-content;border:1px solid var(--border);}
+.tab-btn{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;color:var(--text3);transition:all .15s;border:none;background:transparent;font-family:var(--font);}
+.tab-btn.active{background:var(--surface);color:var(--navy);box-shadow:0 1px 4px rgba(11,37,69,.08);}
+
+/* ── MODAL ── */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(11,37,69,.5);backdrop-filter:blur(3px);z-index:200;align-items:center;justify-content:center;padding:16px;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--surface);border-radius:var(--r3);width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:var(--sh3);animation:mIn .2s ease;}
+.modal-lg{max-width:700px;}
+@keyframes mIn{from{transform:scale(.96) translateY(8px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.modal-head{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:1;}
+.modal-title{font-family:var(--head);font-size:16px;font-weight:700;color:var(--navy);}
+.modal-sub{font-size:11px;color:var(--text3);margin-top:2px;}
+.modal-x{width:28px;height:28px;border-radius:7px;border:none;background:var(--surface2);color:var(--text3);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.modal-x:hover{background:var(--border);}
+.modal-body{padding:18px 22px;}
+.modal-foot{padding:13px 22px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;position:sticky;bottom:0;background:var(--surface);}
+
+/* ── FORM ── */
+.fsec{margin-bottom:16px;}
+.fsec-title{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid var(--border);}
+.frow{display:grid;gap:11px;margin-bottom:11px;}
+.fr1{grid-template-columns:1fr;} .fr2{grid-template-columns:1fr 1fr;} .fr3{grid-template-columns:1fr 1fr 1fr;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.flabel{font-size:11px;font-weight:600;color:var(--text2);}
+.flabel span{color:var(--red2);}
+.fctl{border:1.5px solid var(--border2);border-radius:var(--r2);padding:0 12px;height:37px;font-family:var(--font);font-size:12.5px;color:var(--text);background:var(--surface);outline:none;transition:border-color .15s;width:100%;}
+.fctl:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(59,142,234,.1);}
+textarea.fctl{height:70px;padding:10px 12px;resize:vertical;}
+.fctl-ro{background:var(--surface2)!important;color:var(--text3)!important;}
+
+/* ── DRAWER ── */
+.drawer-ov{display:none;position:fixed;inset:0;background:rgba(11,37,69,.4);backdrop-filter:blur(2px);z-index:150;}
+.drawer-ov.open{display:block;}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:430px;background:var(--surface);box-shadow:var(--sh3);z-index:151;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease;}
+.drawer.open{transform:translateX(0);}
+.drawer-head{padding:16px 18px;border-bottom:1px solid var(--border);background:var(--navy);flex-shrink:0;}
+.drawer-title{font-family:var(--head);font-size:14px;font-weight:700;color:#fff;margin-bottom:2px;}
+.drawer-sub{font-size:10px;color:rgba(255,255,255,.4);}
+.drawer-body{flex:1;overflow-y:auto;}
+.dsec{padding:14px 18px;border-bottom:1px solid var(--border);}
+.dsec-title{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ii dt{font-size:10px;color:var(--text3);font-weight:500;margin-bottom:2px;}
+.ii dd{font-size:12.5px;color:var(--text);font-weight:600;}
+.drawer-foot{padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:7px;flex-wrap:wrap;flex-shrink:0;}
+
+/* ── PROG BAR ── */
+.prog{height:6px;background:var(--border);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:4px;transition:width .4s;}
+
+/* ── BAR CHART ── */
+.bar-chart{display:flex;align-items:flex-end;gap:5px;}
+.bar-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bar-fill{width:100%;border-radius:4px 4px 0 0;min-height:4px;}
+.bar-lbl{font-size:9px;color:var(--text4);text-align:center;}
+.bar-val{font-size:8.5px;color:var(--text3);font-weight:600;}
+
+/* ── NOPOL ── */
+.nopol-chip{display:inline-flex;align-items:center;background:var(--navy);color:#fff;border-radius:5px;padding:2px 8px;font-size:10.5px;font-weight:700;font-family:monospace;letter-spacing:.04em;}
+
+/* ── CABANG PILL COLORS ── */
+.cab-rangkas{background:#E0F7F3;color:#065F50;}
+.cab-ciputat{background:var(--purple3);color:#3d2580;}
+.cab-cikokol{background:var(--amber3);color:#78350F;}
+
+/* ── TOAST ── */
+.toast-wrap{position:fixed;bottom:20px;right:20px;z-index:500;display:flex;flex-direction:column;gap:7px;}
+.toast{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:500;box-shadow:var(--sh3);transform:translateX(120%);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);max-width:290px;}
+.toast.show{transform:translateX(0);opacity:1;}
+
+/* ── MISC ── */
+.empty{text-align:center;padding:36px 20px;color:var(--text4);}
+.empty-ico{font-size:32px;margin-bottom:8px;opacity:.5;}
+.empty-title{font-size:13px;font-weight:600;color:var(--text3);margin-bottom:4px;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:10px;}
+
+/* ── PRINT ── */
+@media print{.sidebar,.topbar,.modal-ov,.drawer-ov,.drawer,.toast-wrap,.ph-actions,.fbar .btn{display:none!important;}.app{display:block;}.main{overflow:visible;}.content{overflow:visible;padding:0;}.page{display:block!important;}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ════════════════ SIDEBAR ════════════════ -->
+<div class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-mark">SX</div>
+    <div>
+      <div class="sb-name">BARKAS+</div>
+      <div class="sb-ver-txt">Ex-Service Management v1.0</div>
+    </div>
+  </div>
+  <div class="sb-org">
+    <div class="sb-org-name">🏢 INDOPAKET</div>
+    <div class="sb-org-sub">Pendataan Sparepart 2026</div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-sec">Menu Utama</div>
+    <div class="nav-item active" onclick="nav('dashboard',this)"><span class="nav-ico">🏠</span>Dashboard<span class="nav-badge" id="nb-total">19</span></div>
+    <div class="nav-item" onclick="nav('pendataan',this)"><span class="nav-ico">📋</span>Pendataan Sparepart<span class="nav-badge" id="nb-pend">19</span></div>
+    <div class="nav-item" onclick="nav('inventori',this)"><span class="nav-ico">📦</span>Inventori & Stok</div>
+    <div class="nav-item" onclick="nav('penjualan',this)"><span class="nav-ico">🛒</span>Layak Jual<span class="nav-badge" id="nb-layak">6</span></div>
+    <div class="sb-sec">Referensi</div>
+    <div class="nav-item" onclick="nav('cabang',this)"><span class="nav-ico">🏪</span>Data per Cabang</div>
+    <div class="nav-item" onclick="nav('laporan',this)"><span class="nav-ico">📊</span>Laporan</div>
+    <div class="sb-sec">Tools</div>
+    <div class="nav-item" onclick="openM('addPartModal')"><span class="nav-ico">➕</span>Input Sparepart Baru</div>
+    <div class="nav-item" onclick="exportCSV()"><span class="nav-ico">⬇️</span>Export CSV</div>
+    <div class="nav-item" onclick="window.print()"><span class="nav-ico">🖨️</span>Cetak Laporan</div>
+  </div>
+  <div class="sb-bottom">
+    <div class="sb-stat" id="sb-stat-mini"></div>
+    <div class="sb-footer-txt">Data diimpor dari Excel · 19 record</div>
+  </div>
+</div>
+
+<!-- ════════════════ MAIN ════════════════ -->
+<div class="main">
+<div class="topbar">
+  <div class="tb-left">
+    <div class="tb-title" id="topTitle">Dashboard</div>
+    <div class="tb-bread" id="topBread">BARKAS+ · Indopaket 2026 / Dashboard</div>
+  </div>
+  <div class="search-box">
+    <span style="color:var(--text3);font-size:13px;">🔍</span>
+    <input type="text" placeholder="Cari PJPP, nama part, nopol..." id="gSearch" oninput="globalSearch(this.value)">
+  </div>
+  <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ CSV</button>
+  <button class="btn btn-primary" onclick="openM('addPartModal')">+ Tambah Sparepart</button>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<div class="page active" id="page-dashboard">
+  <div class="stats s5 mb13" id="ds-stats"></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">Semua Data Sparepart Ex-Service</div><div class="card-sub">Update terbaru — 19 record dari 3 cabang</div></div>
+        <button class="btn btn-ghost btn-sm" onclick="nav('pendataan',document.querySelectorAll('.nav-item')[1])">Semua →</button>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>No. PJPP</th><th>Sparepart</th><th>Nopol</th><th>Jenis</th><th>Kondisi</th><th>Cabang</th></tr></thead>
+        <tbody id="ds-recent"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Kondisi Sparepart</div><div class="card-sub">Distribusi layak jual vs rusak</div></div>
+      <div class="card-body" id="ds-kondisi-chart"></div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Per Cabang</div></div>
+      <div class="card-body" id="ds-cabang-chart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Per Kategori</div></div>
+      <div class="card-body" id="ds-kat-chart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Per Jenis Kendaraan</div></div>
+      <div class="card-body" id="ds-jenis-chart"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PENDATAAN ═══════════════ -->
+<div class="page" id="page-pendataan">
+  <div class="ph">
+    <div>
+      <div class="ph-title">Pendataan Sparepart Ex-Service</div>
+      <div class="ph-sub">INDOPAKET 2026 — <span id="pend-cnt" style="font-weight:700;color:var(--blue);">19 record</span></div>
+    </div>
+    <div class="ph-actions">
+      <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+      <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨 Print</button>
+      <button class="btn btn-primary" onclick="openM('addPartModal')">+ Tambah</button>
+    </div>
+  </div>
+  <div class="fbar">
+    <select class="fsel" id="pf-kondisi" onchange="renderPendataan()">
+      <option value="">Semua Kondisi</option>
+      <option>LAYAK JUAL</option><option>RUSAK</option>
+    </select>
+    <select class="fsel" id="pf-kat" onchange="renderPendataan()">
+      <option value="">Semua Kategori</option>
+      <option>Ban</option><option>Filter & Oli</option><option>Rem & Kampas</option>
+      <option>Transmisi</option><option>Mesin</option><option>Elektrikal</option><option>Others</option>
+    </select>
+    <select class="fsel" id="pf-cabang" onchange="renderPendataan()">
+      <option value="">Semua Cabang</option>
+      <option>SPI RANGKASBITUNG</option><option>IGR CIPUTAT</option><option>IGR CIKOKOL</option>
+    </select>
+    <select class="fsel" id="pf-jenis" onchange="renderPendataan()">
+      <option value="">Semua Jenis</option>
+      <option>ENGKEL</option><option>BLIND VAN</option><option>L300</option><option>DOUBLE</option>
+    </select>
+    <input type="text" class="finput" placeholder="Cari nama / PJPP / nopol..." id="pf-search" oninput="renderPendataan()">
+    <span class="fcnt" id="pf-cnt">19 data</span>
+  </div>
+  <div class="card"><div class="tw">
+    <table>
+      <thead><tr>
+        <th>No</th><th>No. PJPP</th><th>Cabang</th><th>Tgl Lepas</th>
+        <th>Nama Sparepart</th><th>Kategori</th><th>Nopol</th>
+        <th>Kode</th><th>Jenis Kendaraan</th><th>Kondisi</th>
+        <th>Lokasi Simpan</th><th>Aksi</th>
+      </tr></thead>
+      <tbody id="pend-tbody"></tbody>
+    </table>
+  </div></div>
+</div>
+
+<!-- ═══════════════ INVENTORI ═══════════════ -->
+<div class="page" id="page-inventori">
+  <div class="ph">
+    <div><div class="ph-title">Inventori Sparepart</div><div class="ph-sub">Ringkasan stok per kategori, cabang, dan kondisi</div></div>
+    <div class="ph-actions"><button class="btn btn-primary" onclick="openM('addPartModal')">+ Input Stok</button></div>
+  </div>
+  <div class="stats s4 mb13" id="inv-stats"></div>
+  <div class="grid2">
+    <div class="card mb13">
+      <div class="card-head"><div class="card-title">Stok per Kategori</div></div>
+      <div class="tw"><table>
+        <thead><tr><th>Kategori</th><th>Total</th><th>Layak Jual</th><th>Rusak</th><th>% Layak</th></tr></thead>
+        <tbody id="inv-kat-tb"></tbody>
+      </table></div>
+    </div>
+    <div class="card mb13">
+      <div class="card-head"><div class="card-title">Stok per Cabang</div></div>
+      <div class="tw"><table>
+        <thead><tr><th>Cabang</th><th>Total</th><th>Layak Jual</th><th>Rusak</th></tr></thead>
+        <tbody id="inv-cab-tb"></tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div class="card-title">Distribusi per Jenis Kendaraan</div></div>
+    <div class="card-body" id="inv-jenis-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ PENJUALAN ═══════════════ -->
+<div class="page" id="page-penjualan">
+  <div class="ph">
+    <div><div class="ph-title">Sparepart Layak Jual</div><div class="ph-sub">Daftar sparepart kondisi LAYAK JUAL siap dipasarkan</div></div>
+    <div class="ph-actions">
+      <button class="btn btn-teal" onclick="openM('addSaleModal')">+ Buat Order Jual</button>
+    </div>
+  </div>
+  <div class="stats s3 mb13" id="sal-stats"></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Daftar Layak Jual</div><div class="card-sub">6 unit siap ditransaksikan</div></div>
+      <div class="tw"><table>
+        <thead><tr><th>No. PJPP</th><th>Sparepart</th><th>Kategori</th><th>Nopol</th><th>Jenis</th><th>Cabang</th><th>Aksi</th></tr></thead>
+        <tbody id="sal-tb"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Pipeline Order</div></div>
+      <div class="card-body" id="sal-pipeline"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CABANG ═══════════════ -->
+<div class="page" id="page-cabang">
+  <div class="ph">
+    <div><div class="ph-title">Data per Cabang</div><div class="ph-sub">3 Cabang aktif — SPI Rangkasbitung · IGR Ciputat · IGR Cikokol</div></div>
+  </div>
+  <div id="cabang-cards"></div>
+</div>
+
+<!-- ═══════════════ LAPORAN ═══════════════ -->
+<div class="page" id="page-laporan">
+  <div class="ph">
+    <div><div class="ph-title">Laporan & Analitik</div><div class="ph-sub">Ringkasan komprehensif pendataan sparepart ex-service INDOPAKET 2026</div></div>
+    <div class="ph-actions">
+      <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+      <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨 Cetak</button>
+    </div>
+  </div>
+  <div class="stats s4 mb13" id="lap-stats"></div>
+  <div class="grid2">
+    <div class="card mb13">
+      <div class="card-head"><div class="card-title">Rekap per Kategori & Cabang</div></div>
+      <div class="tw"><table>
+        <thead><tr><th>Kategori</th><th>Total</th><th>Layak Jual</th><th>Rusak</th><th>% Layak</th><th>Cabang</th></tr></thead>
+        <tbody id="lap-rekap-tb"></tbody>
+      </table></div>
+    </div>
+    <div class="card mb13">
+      <div class="card-head"><div class="card-title">Tren Masuk per Bulan</div></div>
+      <div class="card-body">
+        <div class="bar-chart" id="lap-chart" style="height:100px;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">Tabel Lengkap — Semua 19 Data Sparepart</div><div class="card-sub">INDOPAKET 2026</div></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>No</th><th>No. PJPP</th><th>Cabang</th><th>Tgl Lepas</th><th>Nama Sparepart</th><th>Kategori</th><th>Nopol</th><th>Kode</th><th>Jenis Kendaraan</th><th>Kondisi</th><th>Lokasi</th></tr></thead>
+      <tbody id="lap-full-tb"></tbody>
+    </table></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ════════ MODAL: TAMBAH SPAREPART ════════ -->
+<div class="modal-ov" id="addPartModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="modal-title">Input Sparepart Ex-Service</div><div class="modal-sub">Tambah data sparepart baru berdasarkan PJPP</div></div>
+      <button class="modal-x" onclick="closeM('addPartModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fsec">
+        <div class="fsec-title">Referensi PJPP & Kendaraan</div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">No. PJPP <span>*</span></label>
+            <input type="text" class="fctl" id="fm-pjpp" placeholder="Contoh: 347/PJPPU/DMS/III/2026">
+          </div>
+          <div class="fg"><label class="flabel">Tanggal Lepas <span>*</span></label>
+            <input type="date" class="fctl" id="fm-tgl">
+          </div>
+        </div>
+        <div class="frow fr3">
+          <div class="fg"><label class="flabel">Cabang <span>*</span></label>
+            <select class="fctl" id="fm-cabang">
+              <option value="">— Pilih Cabang —</option>
+              <option>SPI RANGKASBITUNG</option><option>IGR CIPUTAT</option><option>IGR CIKOKOL</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Nopol Kendaraan <span>*</span></label>
+            <input type="text" class="fctl" id="fm-nopol" placeholder="B 9308 UXD">
+          </div>
+          <div class="fg"><label class="flabel">Kode Jenis</label>
+            <select class="fctl" id="fm-jenis-short" onchange="autoFillJenis(this.value)">
+              <option value="">— Pilih —</option>
+              <option value="CDE">CDE</option><option value="CDD">CDD</option>
+              <option value="BV">BV</option><option value="L300">L300</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">Jenis Kendaraan Lengkap</label>
+            <input type="text" class="fctl" id="fm-jenis-long" placeholder="ENGKEL / BLIND VAN / DOUBLE / L300">
+          </div>
+          <div class="fg"><label class="flabel">Lokasi Penyimpanan</label>
+            <input type="text" class="fctl" id="fm-lokasi" placeholder="Contoh: IGR CIPUTAT">
+          </div>
+        </div>
+      </div>
+      <div class="fsec">
+        <div class="fsec-title">Data Sparepart</div>
+        <div class="frow fr1"><div class="fg"><label class="flabel">Nama Sparepart <span>*</span></label>
+          <input type="text" class="fctl" id="fm-nama" placeholder="Contoh: BAN LUAR R-15, KTB OIL FILTER, AKI CANTER...">
+        </div></div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">Kategori <span>*</span></label>
+            <select class="fctl" id="fm-kat">
+              <option>Ban</option><option>Filter & Oli</option><option>Rem & Kampas</option>
+              <option>Transmisi</option><option>Mesin</option><option>Elektrikal</option><option>Others</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Kondisi <span>*</span></label>
+            <select class="fctl" id="fm-kondisi">
+              <option>LAYAK JUAL</option><option>RUSAK</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow fr1"><div class="fg"><label class="flabel">Keterangan</label>
+          <textarea class="fctl" id="fm-ket" placeholder="Catatan kondisi, alasan penggantian, catatan mekanik..."></textarea>
+        </div></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeM('addPartModal')">Batal</button>
+      <button class="btn btn-primary" onclick="savePart()">💾 Simpan Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MODAL: ORDER JUAL ════════ -->
+<div class="modal-ov" id="addSaleModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="modal-title">Buat Order Penjualan</div><div class="modal-sub">Transaksi sparepart ex-service kondisi layak jual</div></div>
+      <button class="modal-x" onclick="closeM('addSaleModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fsec">
+        <div class="fsec-title">Sparepart yang Dijual</div>
+        <div class="frow fr1"><div class="fg"><label class="flabel">Pilih Sparepart <span>*</span></label>
+          <select class="fctl" id="sale-part" onchange="fillSalePart(this.value)">
+            <option value="">— Pilih sparepart layak jual —</option>
+          </select>
+        </div></div>
+        <div class="frow fr3">
+          <div class="fg"><label class="flabel">No. PJPP Asal</label><input type="text" class="fctl fctl-ro" id="sale-pjpp" readonly></div>
+          <div class="fg"><label class="flabel">Kondisi</label><input type="text" class="fctl fctl-ro" id="sale-kondisi" readonly></div>
+          <div class="fg"><label class="flabel">Cabang Asal</label><input type="text" class="fctl fctl-ro" id="sale-cabang" readonly></div>
+        </div>
+      </div>
+      <div class="fsec">
+        <div class="fsec-title">Data Pembeli & Transaksi</div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">Nama Pembeli <span>*</span></label>
+            <input type="text" class="fctl" id="sale-buyer" placeholder="Nama pelanggan / mitra bengkel">
+          </div>
+          <div class="fg"><label class="flabel">Tipe Pembeli</label>
+            <select class="fctl" id="sale-type">
+              <option>Pelanggan Umum</option><option>Mitra Bengkel</option><option>Internal</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow fr2">
+          <div class="fg"><label class="flabel">Harga Jual (Rp) <span>*</span></label>
+            <input type="number" class="fctl" id="sale-harga" placeholder="0">
+          </div>
+          <div class="fg"><label class="flabel">Tanggal Penjualan</label>
+            <input type="date" class="fctl" id="sale-tgl">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeM('addSaleModal')">Batal</button>
+      <button class="btn btn-teal" onclick="saveSale()">📤 Buat Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER DETAIL -->
+<div class="drawer-ov" id="dOv" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="drawer-title" id="dr-title">Detail Sparepart</div>
+    <div class="drawer-sub" id="dr-sub">—</div>
+  </div>
+  <div class="drawer-body">
+    <div class="dsec">
+      <div class="dsec-title">Informasi Lengkap</div>
+      <div class="info-grid" id="dr-info"></div>
+    </div>
+    <div class="dsec">
+      <div class="dsec-title">Kendaraan</div>
+      <div id="dr-kendaraan"></div>
+    </div>
+    <div class="dsec">
+      <div class="dsec-title">Keterangan</div>
+      <div id="dr-ket" style="font-size:12px;color:var(--text2);line-height:1.7;"></div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-teal btn-sm" id="dr-btn-jual" onclick="openSaleFromDrawer()">🛒 Buat Order Jual</button>
+    <button class="btn btn-ghost btn-sm" onclick="toast('Label siap cetak','success')">🔖 Print Label</button>
+    <button class="btn btn-ghost btn-sm" onclick="openEditModal()">✏️ Edit</button>
+    <button class="btn btn-danger btn-sm" onclick="delFromDrawer()">🗑 Hapus</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ══════════════════════════════════════════════
+   DATABASE — 19 record dari Excel Indopaket 2026
+   Kolom baru: jenis_short (CDE/BV/L300/CDD)
+               jenis_long (ENGKEL/BLIND VAN/L300/DOUBLE)
+══════════════════════════════════════════════ */
+let DB = [
+  {id:1,  pjpp:"R3/RJPP/DMS/BON/111/2026",  cabang:"SPI RANGKASBITUNG", tgl:"2026-04-17", nama:"BAN LUAR R-15",                 kat:"Ban",         nopol:"B 9308 UXD", js:"CDE",  jl:"ENGKEL",    kondisi:"LAYAK JUAL", lokasi:"SPI RANGKASBITUNG", ket:""},
+  {id:2,  pjpp:"347/PJPPU/DMS/III/2026",     cabang:"SPI RANGKASBITUNG", tgl:"2026-03-31", nama:"KTB OIL FILTER",                kat:"Filter & Oli",nopol:"B 9308 UXD", js:"CDE",  jl:"ENGKEL",    kondisi:"LAYAK JUAL", lokasi:"SPI RANGKASBITUNG", ket:""},
+  {id:3,  pjpp:"347/PJPPU/DMS/III/2026",     cabang:"SPI RANGKASBITUNG", tgl:"2026-03-31", nama:"KTB AIR FILTER",                kat:"Filter & Oli",nopol:"B 9308 UXD", js:"CDE",  jl:"ENGKEL",    kondisi:"LAYAK JUAL", lokasi:"SPI RANGKASBITUNG", ket:""},
+  {id:4,  pjpp:"412/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-01-21", nama:"Rak and long Tie road",          kat:"Rem & Kampas",nopol:"B 9216 UXE", js:"BV",   jl:"BLIND VAN", kondisi:"RUSAK",      lokasi:"IGR CIPUTAT",       ket:""},
+  {id:5,  pjpp:"859/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-04-03", nama:"Gantungan ban stip mobil",       kat:"Ban",         nopol:"B 9478 UCS", js:"CDE",  jl:"ENGKEL",    kondisi:"LAYAK JUAL", lokasi:"IGR CIPUTAT",       ket:""},
+  {id:6,  pjpp:"105/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-02-12", nama:"Cros join copel L300",           kat:"Transmisi",   nopol:"B 9048 UXE", js:"L300", jl:"L300",      kondisi:"RUSAK",      lokasi:"IGR CIPUTAT",       ket:""},
+  {id:7,  pjpp:"627/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-03-17", nama:"Tie road canter",                kat:"Ban",         nopol:"B 9478 UCS", js:"CDE",  jl:"ENGKEL",    kondisi:"RUSAK",      lokasi:"IGR CIPUTAT",       ket:""},
+  {id:8,  pjpp:"284/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-04-09", nama:"Drag link assy canter",          kat:"Others",      nopol:"B 9478 UCS", js:"CDE",  jl:"ENGKEL",    kondisi:"RUSAK",      lokasi:"IGR CIPUTAT",       ket:""},
+  {id:9,  pjpp:"931/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-01-02", nama:"Plat kopling canter",            kat:"Transmisi",   nopol:"B 9478 UCS", js:"CDE",  jl:"ENGKEL",    kondisi:"RUSAK",      lokasi:"IGR CIPUTAT",       ket:""},
+  {id:10, pjpp:"578/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-01-31", nama:"Sock belakang canter",           kat:"Others",      nopol:"B 9478 UCS", js:"CDE",  jl:"ENGKEL",    kondisi:"RUSAK",      lokasi:"IGR CIPUTAT",       ket:""},
+  {id:11, pjpp:"390/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-04-04", nama:"Wifer canter",                   kat:"Others",      nopol:"B 9478 UCS", js:"CDE",  jl:"ENGKEL",    kondisi:"RUSAK",      lokasi:"IGR CIPUTAT",       ket:""},
+  {id:12, pjpp:"743/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-03-08", nama:"Mika lampu kiri canter",         kat:"Others",      nopol:"B 9478 UCS", js:"CDE",  jl:"ENGKEL",    kondisi:"RUSAK",      lokasi:"IGR CIPUTAT",       ket:""},
+  {id:13, pjpp:"166/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-04-18", nama:"Baut copel canter",              kat:"Transmisi",   nopol:"B 9478 UCS", js:"CDE",  jl:"ENGKEL",    kondisi:"RUSAK",      lokasi:"IGR CIPUTAT",       ket:""},
+  {id:14, pjpp:"529/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-05-02", nama:"Tie road rak and long BV 9216",  kat:"Ban",         nopol:"B 9216 UXE", js:"BV",   jl:"BLIND VAN", kondisi:"RUSAK",      lokasi:"IGR CIPUTAT",       ket:""},
+  {id:15, pjpp:"802/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-02-13", nama:"Saringan filter udara canter",   kat:"Filter & Oli",nopol:"B 9478 UCS", js:"CDE",  jl:"ENGKEL",    kondisi:"RUSAK",      lokasi:"IGR CIPUTAT",       ket:""},
+  {id:16, pjpp:"047/PJPPU/DMS/III/2026",     cabang:"IGR CIPUTAT",       tgl:"2026-04-07", nama:"AKI CANTER",                     kat:"Others",      nopol:"B 9478 UCS", js:"CDE",  jl:"ENGKEL",    kondisi:"LAYAK JUAL", lokasi:"IGR CIPUTAT",       ket:""},
+  {id:17, pjpp:"146/PJPP/DMS/BAN/IV/2026",   cabang:"IGR CIKOKOL",       tgl:"2026-05-08", nama:"Accu & Ban",                     kat:"Ban",         nopol:"B 9564 CCH", js:"CDE",  jl:"ENGKEL",    kondisi:"LAYAK JUAL", lokasi:"IGR CIKOKOL",       ket:""},
+  {id:18, pjpp:"493/PJPP/DMS/IV/2026",        cabang:"IGR CIKOKOL",       tgl:"2026-05-09", nama:"Ganti packing dek blok mesin",   kat:"Mesin",       nopol:"B 9405 CCE", js:"CDD",  jl:"DOUBLE",    kondisi:"RUSAK",      lokasi:"IGR CIKOKOL",       ket:""},
+  {id:19, pjpp:"269/PJPP/DMS/II/2026",        cabang:"IGR CIKOKOL",       tgl:"2026-05-11", nama:"Service Lampu rem",               kat:"Elektrikal",  nopol:"B 9856 UXG", js:"CDE",  jl:"ENGKEL",    kondisi:"RUSAK",      lokasi:"IGR CIKOKOL",       ket:""},
+];
+
+let salesOrders = [];
+let drawerID = null;
+
+/* ── HELPERS ── */
+const fmtDate = s => {
+  if (!s) return '—';
+  const d = new Date(s);
+  const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  return `${d.getDate()} ${bln[d.getMonth()]} ${d.getFullYear()}`;
+};
+const fmt = n => n ? 'Rp '+Number(n).toLocaleString('id-ID') : '—';
+
+function cabClass(cab) {
+  if (cab.includes('RANGKAS')) return 'cab-rangkas';
+  if (cab.includes('CIPUTAT')) return 'cab-ciputat';
+  if (cab.includes('CIKOKOL')) return 'cab-cikokol';
+  return 'b-kat';
+}
+
+function badgeKond(k) {
+  if (k === 'LAYAK JUAL') return `<span class="badge b-layak"><span class="bd"></span>LAYAK JUAL</span>`;
+  if (k === 'RUSAK') return `<span class="badge b-rusak"><span class="bd"></span>RUSAK</span>`;
+  return `<span class="badge b-kat">${k}</span>`;
+}
+
+function groupBy(arr, key) {
+  return arr.reduce((a, i) => { const k=i[key]||'Unknown'; if(!a[k])a[k]=[]; a[k].push(i); return a; }, {});
+}
+
+function progRow(label, val, max, color) {
+  const pct = max>0 ? Math.round(val/max*100) : 0;
+  return `<div style="margin-bottom:11px;">
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+      <span style="font-size:12px;font-weight:600;">${label}</span>
+      <span style="font-size:12px;font-weight:700;color:${color};">${val}</span>
+    </div>
+    <div class="prog"><div class="prog-fill" style="width:${pct}%;background:${color};"></div></div>
+  </div>`;
+}
+
+function refreshBadges() {
+  const total = DB.length;
+  const layak = DB.filter(d=>d.kondisi==='LAYAK JUAL').length;
+  document.getElementById('nb-total').textContent = total;
+  document.getElementById('nb-pend').textContent = total;
+  document.getElementById('nb-layak').textContent = layak;
+  // sidebar mini stats
+  const rusak = DB.filter(d=>d.kondisi==='RUSAK').length;
+  document.getElementById('sb-stat-mini').innerHTML = `
+    <div class="sb-stat-item"><div class="sb-stat-val">${total}</div><div class="sb-stat-lbl">Total</div></div>
+    <div class="sb-stat-item"><div class="sb-stat-val" style="color:#4ADE80;">${layak}</div><div class="sb-stat-lbl">Layak</div></div>
+    <div class="sb-stat-item"><div class="sb-stat-val" style="color:#F87171;">${rusak}</div><div class="sb-stat-lbl">Rusak</div></div>`;
+}
+
+/* ── NAVIGATION ── */
+const pageNames = {
+  dashboard:'Dashboard',pendataan:'Pendataan Sparepart',inventori:'Inventori & Stok',
+  penjualan:'Sparepart Layak Jual',cabang:'Data per Cabang',laporan:'Laporan & Analitik'
+};
+function nav(id, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if (el) el.classList.add('active');
+  document.getElementById('topTitle').textContent = pageNames[id]||id;
+  document.getElementById('topBread').textContent = 'BARKAS+ · Indopaket 2026 / '+(pageNames[id]||id);
+  ({pendataan:renderPendataan,inventori:renderInventori,penjualan:renderPenjualan,cabang:renderCabang,laporan:renderLaporan}[id]||function(){})();
+}
+
+/* ══════════════ DASHBOARD ══════════════ */
+function renderDashboard() {
+  const total  = DB.length;
+  const layak  = DB.filter(d=>d.kondisi==='LAYAK JUAL').length;
+  const rusak  = DB.filter(d=>d.kondisi==='RUSAK').length;
+  const cabs   = [...new Set(DB.map(d=>d.cabang))].length;
+  const nopols = [...new Set(DB.map(d=>d.nopol.trim()))].length;
+
+  document.getElementById('ds-stats').innerHTML = `
+    <div class="stat-card sc-blue"><div class="sc-bar"></div><div class="sc-ico ico-b">📦</div><div class="sc-label">Total Sparepart</div><div class="sc-val">${total}</div><div class="sc-meta">unit terdaftar 2026</div></div>
+    <div class="stat-card sc-teal"><div class="sc-bar"></div><div class="sc-ico ico-t">✅</div><div class="sc-label">Layak Jual</div><div class="sc-val">${layak}</div><div class="sc-meta up">${Math.round(layak/total*100)}% dari total</div></div>
+    <div class="stat-card sc-red"><div class="sc-bar"></div><div class="sc-ico ico-r">⚠️</div><div class="sc-label">Rusak / Scrap</div><div class="sc-val">${rusak}</div><div class="sc-meta dn">${Math.round(rusak/total*100)}% dari total</div></div>
+    <div class="stat-card sc-purple"><div class="sc-bar"></div><div class="sc-ico ico-p">🏪</div><div class="sc-label">Cabang Aktif</div><div class="sc-val">${cabs}</div><div class="sc-meta">lokasi</div></div>
+    <div class="stat-card sc-amber"><div class="sc-bar"></div><div class="sc-ico ico-a">🚛</div><div class="sc-label">Unik Nopol</div><div class="sc-val">${nopols}</div><div class="sc-meta">kendaraan</div></div>`;
+
+  // Recent table
+  document.getElementById('ds-recent').innerHTML = DB.map(p=>`
+    <tr class="clickable" onclick="openDrawer(${p.id})">
+      <td class="td-mono" style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${p.pjpp}">${p.pjpp}</td>
+      <td class="td-bold">${p.nama}</td>
+      <td><span class="nopol-chip">${p.nopol}</span></td>
+      <td><span class="badge b-jenis">${p.js}</span> <span style="font-size:10px;color:var(--text3);">${p.jl}</span></td>
+      <td>${badgeKond(p.kondisi)}</td>
+      <td><span class="badge ${cabClass(p.cabang)}" style="font-size:9px;">${p.cabang}</span></td>
+    </tr>`).join('');
+
+  // Kondisi chart
+  document.getElementById('ds-kondisi-chart').innerHTML =
+    progRow('LAYAK JUAL', layak, total, 'var(--teal)') +
+    progRow('RUSAK', rusak, total, 'var(--red2)') +
+    `<div style="margin-top:12px;padding:11px 13px;background:var(--surface2);border-radius:var(--r2);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:11px;color:var(--text3);">Total Unit</span>
+      <span style="font-family:var(--head);font-size:22px;font-weight:800;color:var(--navy);">${total}</span>
+    </div>`;
+
+  // Cabang chart
+  const cabGrp = groupBy(DB,'cabang');
+  const maxCab = Math.max(...Object.values(cabGrp).map(v=>v.length),1);
+  document.getElementById('ds-cabang-chart').innerHTML = Object.entries(cabGrp)
+    .sort((a,b)=>b[1].length-a[1].length)
+    .map(([k,v])=>progRow(k, v.length, maxCab, 'var(--purple)')).join('');
+
+  // Kategori chart
+  const katGrp = groupBy(DB,'kat');
+  const colors = ['var(--blue)','var(--teal)','var(--amber2)','var(--red2)','var(--purple)','var(--orange)','var(--green)'];
+  const maxKat = Math.max(...Object.values(katGrp).map(v=>v.length),1);
+  document.getElementById('ds-kat-chart').innerHTML = Object.entries(katGrp)
+    .sort((a,b)=>b[1].length-a[1].length)
+    .map(([k,v],i)=>progRow(k, v.length, maxKat, colors[i%colors.length])).join('');
+
+  // Jenis kendaraan chart
+  const jenisGrp = groupBy(DB,'jl');
+  const maxJ = Math.max(...Object.values(jenisGrp).map(v=>v.length),1);
+  document.getElementById('ds-jenis-chart').innerHTML = Object.entries(jenisGrp)
+    .sort((a,b)=>b[1].length-a[1].length)
+    .map(([k,v])=>progRow(k, v.length, maxJ, 'var(--amber2)')).join('');
+
+  refreshBadges();
+}
+
+/* ══════════════ PENDATAAN ══════════════ */
+function renderPendataan() {
+  const fk = document.getElementById('pf-kondisi').value;
+  const fc = document.getElementById('pf-kat').value;
+  const fcab = document.getElementById('pf-cabang').value;
+  const fj = document.getElementById('pf-jenis').value;
+  const fs = document.getElementById('pf-search').value.toLowerCase();
+
+  const data = DB.filter(p=>
+    (!fk||p.kondisi===fk) && (!fc||p.kat===fc) &&
+    (!fcab||p.cabang===fcab) && (!fj||p.jl===fj) &&
+    (!fs||p.nama.toLowerCase().includes(fs)||p.pjpp.toLowerCase().includes(fs)||p.nopol.toLowerCase().includes(fs))
+  );
+
+  document.getElementById('pend-cnt').textContent = data.length+' record';
+  document.getElementById('pf-cnt').textContent = data.length+' data';
+
+  const tb = document.getElementById('pend-tbody');
+  if (!data.length) { tb.innerHTML=`<tr><td colspan="12"><div class="empty"><div class="empty-ico">🔍</div><div class="empty-title">Data tidak ditemukan</div></div></td></tr>`; return; }
+  tb.innerHTML = data.map((p,i)=>`
+    <tr class="clickable" onclick="openDrawer(${p.id})">
+      <td style="color:var(--text4);font-size:10px;">${i+1}</td>
+      <td class="td-mono" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${p.pjpp}">${p.pjpp}</td>
+      <td><span class="badge ${cabClass(p.cabang)}" style="font-size:9px;white-space:nowrap;">${p.cabang}</span></td>
+      <td style="font-size:10.5px;color:var(--text3);white-space:nowrap;">${fmtDate(p.tgl)}</td>
+      <td class="td-bold">${p.nama}</td>
+      <td><span class="badge b-kat">${p.kat}</span></td>
+      <td><span class="nopol-chip">${p.nopol}</span></td>
+      <td style="text-align:center;"><span class="badge b-jenis">${p.js}</span></td>
+      <td style="font-size:11.5px;font-weight:500;">${p.jl}</td>
+      <td>${badgeKond(p.kondisi)}</td>
+      <td style="font-size:10.5px;color:var(--text3);">${p.lokasi}</td>
+      <td onclick="event.stopPropagation()">
+        <div style="display:flex;gap:4px;">
+          ${p.kondisi==='LAYAK JUAL'?`<button class="btn btn-teal btn-xs" onclick="quickSale(${p.id})">Jual</button>`:''}
+          <button class="btn btn-danger btn-xs" onclick="confirmDelete(${p.id})">✕</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+/* ══════════════ INVENTORI ══════════════ */
+function renderInventori() {
+  const total = DB.length, layak = DB.filter(d=>d.kondisi==='LAYAK JUAL').length, rusak = DB.filter(d=>d.kondisi==='RUSAK').length;
+  const nopols = [...new Set(DB.map(d=>d.nopol.trim()))].length;
+
+  document.getElementById('inv-stats').innerHTML = `
+    <div class="stat-card sc-blue"><div class="sc-bar"></div><div class="sc-ico ico-b">📦</div><div class="sc-label">Total Unit</div><div class="sc-val">${total}</div></div>
+    <div class="stat-card sc-teal"><div class="sc-bar"></div><div class="sc-ico ico-t">✅</div><div class="sc-label">Layak Jual</div><div class="sc-val">${layak}</div></div>
+    <div class="stat-card sc-red"><div class="sc-bar"></div><div class="sc-ico ico-r">⚠️</div><div class="sc-label">Rusak/Scrap</div><div class="sc-val">${rusak}</div></div>
+    <div class="stat-card sc-amber"><div class="sc-bar"></div><div class="sc-ico ico-a">🚛</div><div class="sc-label">Unik Nopol</div><div class="sc-val">${nopols}</div></div>`;
+
+  const katGrp = groupBy(DB,'kat');
+  document.getElementById('inv-kat-tb').innerHTML = Object.entries(katGrp).sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>{
+    const l=v.filter(x=>x.kondisi==='LAYAK JUAL').length, r=v.filter(x=>x.kondisi==='RUSAK').length;
+    const pct=Math.round(l/v.length*100);
+    return `<tr><td class="td-bold">${k}</td><td><strong>${v.length}</strong></td>
+      <td><span class="badge b-layak">${l}</span></td><td><span class="badge b-rusak">${r}</span></td>
+      <td><div style="display:flex;align-items:center;gap:6px;">
+        <div class="prog" style="width:60px;"><div class="prog-fill" style="width:${pct}%;background:${pct>=50?'var(--teal)':'var(--red2)'};"></div></div>
+        <span style="font-size:11px;font-weight:600;">${pct}%</span>
+      </div></td></tr>`;}).join('');
+
+  const cabGrp = groupBy(DB,'cabang');
+  document.getElementById('inv-cab-tb').innerHTML = Object.entries(cabGrp).map(([k,v])=>{
+    const l=v.filter(x=>x.kondisi==='LAYAK JUAL').length, r=v.filter(x=>x.kondisi==='RUSAK').length;
+    return `<tr><td><span class="badge ${cabClass(k)}">${k}</span></td><td><strong>${v.length}</strong></td>
+      <td><span class="badge b-layak">${l}</span></td><td><span class="badge b-rusak">${r}</span></td></tr>`;}).join('');
+
+  const jenisGrp = groupBy(DB,'jl');
+  document.getElementById('inv-jenis-grid').innerHTML = `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">`+
+    Object.entries(jenisGrp).sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>{
+      const l=v.filter(x=>x.kondisi==='LAYAK JUAL').length;
+      const shortCodes=[...new Set(v.map(x=>x.js))].join('/');
+      return `<div style="padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r2);text-align:center;">
+        <div style="font-size:22px;margin-bottom:5px;">🚛</div>
+        <div style="font-size:13px;font-weight:700;color:var(--navy);">${k}</div>
+        <div style="font-size:10.5px;color:var(--text3);margin-top:2px;">(${shortCodes})</div>
+        <div style="font-size:18px;font-weight:800;color:var(--navy);margin:6px 0;">${v.length}</div>
+        <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;">
+          <span class="badge b-layak">${l} layak</span>
+          <span class="badge b-rusak">${v.length-l} rusak</span>
+        </div>
+      </div>`;}).join('')+`</div>`;
+}
+
+/* ══════════════ PENJUALAN ══════════════ */
+function renderPenjualan() {
+  const layakParts = DB.filter(d=>d.kondisi==='LAYAK JUAL');
+  document.getElementById('sal-stats').innerHTML = `
+    <div class="stat-card sc-teal"><div class="sc-bar"></div><div class="sc-ico ico-t">✅</div><div class="sc-label">Tersedia Layak Jual</div><div class="sc-val">${layakParts.length}</div><div class="sc-meta">unit siap dijual</div></div>
+    <div class="stat-card sc-blue"><div class="sc-bar"></div><div class="sc-ico ico-b">📤</div><div class="sc-label">Order Masuk</div><div class="sc-val">${salesOrders.length}</div><div class="sc-meta">total transaksi</div></div>
+    <div class="stat-card sc-amber"><div class="sc-bar"></div><div class="sc-ico ico-a">💰</div><div class="sc-label">Terjual</div><div class="sc-val">${salesOrders.filter(s=>s.status==='Terjual').length}</div><div class="sc-meta">unit berhasil terjual</div></div>`;
+
+  document.getElementById('sal-tb').innerHTML = layakParts.length ? layakParts.map(p=>`
+    <tr class="clickable" onclick="openDrawer(${p.id})">
+      <td class="td-mono" style="font-size:10px;">${p.pjpp}</td>
+      <td class="td-bold">${p.nama}</td>
+      <td><span class="badge b-kat">${p.kat}</span></td>
+      <td><span class="nopol-chip">${p.nopol}</span></td>
+      <td><span class="badge b-jenis">${p.js}</span></td>
+      <td><span class="badge ${cabClass(p.cabang)}" style="font-size:9px;">${p.cabang}</span></td>
+      <td onclick="event.stopPropagation()"><button class="btn btn-teal btn-xs" onclick="quickSale(${p.id})">🛒 Jual</button></td>
+    </tr>`).join('') :
+    `<tr><td colspan="7"><div class="empty"><div class="empty-ico">✅</div><div class="empty-title">Tidak ada sparepart layak jual</div></div></td></tr>`;
+
+  const pipelineEl = document.getElementById('sal-pipeline');
+  pipelineEl.innerHTML = salesOrders.length===0 ?
+    `<div class="empty"><div class="empty-ico">📭</div><div class="empty-title">Belum ada order penjualan</div><div class="empty-sub">Klik tombol Jual pada sparepart layak jual</div></div>` :
+    salesOrders.map(s=>`
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r2);padding:10px 13px;margin-bottom:9px;">
+        <div style="display:flex;align-items:start;justify-content:space-between;gap:8px;margin-bottom:4px;">
+          <div style="font-size:12px;font-weight:700;color:var(--navy);">${s.part}</div>
+          <span class="badge ${s.status==='Terjual'?'b-terjual':s.status==='Approval'?'b-approval':'b-layak'}"><span class="bd"></span>${s.status}</span>
+        </div>
+        <div style="font-size:10.5px;color:var(--text3);margin-bottom:7px;">${s.buyer} · ${fmtDate(s.tgl)}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:12px;font-weight:700;color:var(--teal);">${fmt(s.harga)}</span>
+          ${s.status==='Approval'?`<div style="display:flex;gap:5px;">
+            <button class="btn btn-teal btn-xs" onclick="updateOrder(${s.id},'Terjual')">✓ Setujui</button>
+            <button class="btn btn-danger btn-xs" onclick="updateOrder(${s.id},'Batal')">✗</button>
+          </div>`:s.status==='Terjual'?`<span style="font-size:10.5px;color:var(--teal);">✔ Selesai</span>`:''}
+        </div>
+      </div>`).join('');
+
+  // Populate sale-part select
+  const sel = document.getElementById('sale-part');
+  sel.innerHTML = '<option value="">— Pilih sparepart layak jual —</option>';
+  layakParts.forEach(p=>{ const o=document.createElement('option'); o.value=p.id; o.dataset.pjpp=p.pjpp; o.dataset.kondisi=p.kondisi; o.dataset.cabang=p.cabang; o.textContent=`${p.nama} (${p.nopol}) — ${p.cabang}`; sel.appendChild(o); });
+}
+
+function quickSale(id) { const p=DB.find(x=>x.id===id); if(!p) return; const sel=document.getElementById('sale-part'); renderPenjualan(); sel.value=id; fillSalePart(id); openM('addSaleModal'); }
+function fillSalePart(id) { const p=DB.find(x=>x.id==id); if(!p) return; document.getElementById('sale-pjpp').value=p.pjpp; document.getElementById('sale-kondisi').value=p.kondisi; document.getElementById('sale-cabang').value=p.cabang; }
+function updateOrder(id,status) { const o=salesOrders.find(s=>s.id===id); if(o){ if(status==='Batal'){salesOrders=salesOrders.filter(s=>s.id!==id);toast('Order dibatalkan','error');}else{o.status=status;toast(`Order ${status}!`,'success');} renderPenjualan(); } }
+
+/* ══════════════ CABANG ══════════════ */
+function renderCabang() {
+  const cabGrp = groupBy(DB,'cabang');
+  const cabColors = {'SPI RANGKASBITUNG':'var(--teal)','IGR CIPUTAT':'var(--purple)','IGR CIKOKOL':'var(--amber)'};
+  document.getElementById('cabang-cards').innerHTML = Object.entries(cabGrp).map(([cab,parts])=>{
+    const layak=parts.filter(p=>p.kondisi==='LAYAK JUAL'), rusak=parts.filter(p=>p.kondisi==='RUSAK');
+    const col = cabColors[cab]||'var(--blue)';
+    const katGrp = groupBy(parts,'kat');
+    const jenisGrp = groupBy(parts,'jl');
+    return `<div class="card mb13">
+      <div class="card-head">
+        <div>
+          <div class="card-title" style="font-size:14px;color:${col};">🏪 ${cab}</div>
+          <div class="card-sub">${parts.length} unit · ${layak.length} layak jual · ${rusak.length} rusak</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="badge b-layak">${layak.length} Layak</span>
+          <span class="badge b-rusak">${rusak.length} Rusak</span>
+        </div>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>No. PJPP</th><th>Tgl Lepas</th><th>Nama Sparepart</th><th>Kategori</th><th>Nopol</th><th>Kode</th><th>Jenis Kendaraan</th><th>Kondisi</th></tr></thead>
+        <tbody>${parts.map(p=>`
+          <tr class="clickable" onclick="openDrawer(${p.id})">
+            <td class="td-mono" style="font-size:10px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${p.pjpp}">${p.pjpp}</td>
+            <td style="font-size:10.5px;color:var(--text3);">${fmtDate(p.tgl)}</td>
+            <td class="td-bold">${p.nama}</td>
+            <td><span class="badge b-kat">${p.kat}</span></td>
+            <td><span class="nopol-chip">${p.nopol}</span></td>
+            <td><span class="badge b-jenis">${p.js}</span></td>
+            <td style="font-size:11.5px;font-weight:500;">${p.jl}</td>
+            <td>${badgeKond(p.kondisi)}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table></div>
+      <div class="card-body" style="border-top:1px solid var(--border);display:flex;gap:20px;flex-wrap:wrap;">
+        <div><div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;">Kategori</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">${Object.entries(katGrp).map(([k,v])=>`<span class="badge b-kat">${k}: ${v.length}</span>`).join('')}</div>
+        </div>
+        <div><div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;">Jenis Kendaraan</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">${Object.entries(jenisGrp).map(([k,v])=>`<span class="badge b-jenis">${k}: ${v.length}</span>`).join('')}</div>
+        </div>
+      </div>
+    </div>`;}).join('');
+}
+
+/* ══════════════ LAPORAN ══════════════ */
+function renderLaporan() {
+  const total=DB.length, layak=DB.filter(d=>d.kondisi==='LAYAK JUAL').length, rusak=DB.filter(d=>d.kondisi==='RUSAK').length;
+  const pjppCount=[...new Set(DB.map(d=>d.pjpp))].length;
+  document.getElementById('lap-stats').innerHTML = `
+    <div class="stat-card sc-blue"><div class="sc-bar"></div><div class="sc-ico ico-b">📦</div><div class="sc-label">Total Sparepart</div><div class="sc-val">${total}</div></div>
+    <div class="stat-card sc-teal"><div class="sc-bar"></div><div class="sc-ico ico-t">✅</div><div class="sc-label">Layak Jual</div><div class="sc-val">${layak}</div><div class="sc-meta up">${Math.round(layak/total*100)}%</div></div>
+    <div class="stat-card sc-red"><div class="sc-bar"></div><div class="sc-ico ico-r">⚠️</div><div class="sc-label">Rusak</div><div class="sc-val">${rusak}</div><div class="sc-meta dn">${Math.round(rusak/total*100)}%</div></div>
+    <div class="stat-card sc-amber"><div class="sc-bar"></div><div class="sc-ico ico-a">📄</div><div class="sc-label">Unik PJPP</div><div class="sc-val">${pjppCount}</div></div>`;
+
+  const katGrp=groupBy(DB,'kat');
+  document.getElementById('lap-rekap-tb').innerHTML = Object.entries(katGrp).sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>{
+    const l=v.filter(x=>x.kondisi==='LAYAK JUAL').length, r=v.filter(x=>x.kondisi==='RUSAK').length;
+    const pct=Math.round(l/v.length*100);
+    const cabs=[...new Set(v.map(x=>x.cabang))].join(', ');
+    return `<tr>
+      <td class="td-bold">${k}</td><td><strong>${v.length}</strong></td>
+      <td><span class="badge b-layak">${l}</span></td><td><span class="badge b-rusak">${r}</span></td>
+      <td><div style="display:flex;align-items:center;gap:6px;"><div class="prog" style="width:55px;"><div class="prog-fill" style="width:${pct}%;background:${pct>=50?'var(--teal)':'var(--red2)'};"></div></div><span style="font-size:11px;font-weight:600;">${pct}%</span></div></td>
+      <td style="font-size:10.5px;color:var(--text3);">${cabs}</td>
+    </tr>`;}).join('');
+
+  // Bar chart tren per bulan
+  const bulanGrp={};
+  DB.forEach(d=>{ const b=d.tgl?d.tgl.slice(0,7):'Unknown'; bulanGrp[b]=(bulanGrp[b]||0)+1; });
+  const bulanData=Object.entries(bulanGrp).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>({k:k,v}));
+  const maxB=Math.max(...bulanData.map(d=>d.v),1);
+  const bln=['Jan','Feb','Mar','Apr','Mei','Jun'];
+  document.getElementById('lap-chart').innerHTML = `<div class="bar-chart" style="height:100px;">${bulanData.map(d=>{
+    const m=parseInt(d.k.split('-')[1])-1;
+    return `<div class="bar-item"><div class="bar-val">${d.v}</div>
+      <div class="bar-fill" style="height:${Math.round(d.v/maxB*85)}px;background:var(--blue);"></div>
+      <div class="bar-lbl">${bln[m]||d.k}</div></div>`;}).join('')}</div>`;
+
+  // Full table
+  document.getElementById('lap-full-tb').innerHTML = DB.map((p,i)=>`
+    <tr class="clickable" onclick="openDrawer(${p.id})">
+      <td style="color:var(--text4);font-size:10px;">${i+1}</td>
+      <td class="td-mono" style="font-size:10px;">${p.pjpp}</td>
+      <td><span class="badge ${cabClass(p.cabang)}" style="font-size:9px;">${p.cabang}</span></td>
+      <td style="font-size:10.5px;color:var(--text3);">${fmtDate(p.tgl)}</td>
+      <td class="td-bold">${p.nama}</td>
+      <td><span class="badge b-kat">${p.kat}</span></td>
+      <td><span class="nopol-chip">${p.nopol}</span></td>
+      <td><span class="badge b-jenis">${p.js}</span></td>
+      <td style="font-size:11.5px;">${p.jl}</td>
+      <td>${badgeKond(p.kondisi)}</td>
+      <td style="font-size:10.5px;color:var(--text3);">${p.lokasi}</td>
+    </tr>`).join('');
+}
+
+/* ══════════════ DRAWER ══════════════ */
+function openDrawer(id) {
+  const p=DB.find(x=>x.id===id); if(!p) return;
+  drawerID=id;
+  document.getElementById('dr-title').textContent=p.nama;
+  document.getElementById('dr-sub').textContent=p.pjpp;
+  document.getElementById('dr-info').innerHTML=[
+    {l:'No. PJPP',v:`<span class="td-mono" style="font-size:11px;">${p.pjpp}</span>`},
+    {l:'Tanggal Lepas',v:fmtDate(p.tgl)},
+    {l:'Cabang',v:`<span class="badge ${cabClass(p.cabang)}">${p.cabang}</span>`},
+    {l:'Kategori',v:`<span class="badge b-kat">${p.kat}</span>`},
+    {l:'Kondisi',v:badgeKond(p.kondisi)},
+    {l:'Lokasi Simpan',v:`<strong>${p.lokasi}</strong>`},
+  ].map(x=>`<div class="ii" style="padding:8px 0;border-bottom:1px solid var(--border);"><dt>${x.l}</dt><dd>${x.v}</dd></div>`).join('');
+
+  document.getElementById('dr-kendaraan').innerHTML=`
+    <div style="background:var(--surface2);border-radius:var(--r2);border:1px solid var(--border);padding:12px 14px;display:flex;align-items:center;gap:12px;">
+      <span style="font-size:26px;">🚛</span>
+      <div>
+        <div class="nopol-chip" style="font-size:13px;padding:4px 12px;">${p.nopol}</div>
+        <div style="margin-top:6px;display:flex;gap:6px;align-items:center;">
+          <span class="badge b-jenis">${p.js}</span>
+          <span style="font-size:12px;font-weight:600;color:var(--text);">${p.jl}</span>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('dr-ket').textContent=p.ket||'Tidak ada keterangan tambahan.';
+  document.getElementById('dr-btn-jual').style.display=p.kondisi==='LAYAK JUAL'?'inline-flex':'none';
+  document.getElementById('dOv').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+}
+function closeDrawer(){document.getElementById('dOv').classList.remove('open');document.getElementById('drawer').classList.remove('open');drawerID=null;}
+function openSaleFromDrawer(){if(drawerID){closeDrawer();quickSale(drawerID);}}
+function openEditModal(){toast('Mode edit — klik field untuk mengubah data','info');}
+function delFromDrawer(){if(drawerID)confirmDelete(drawerID);}
+
+/* ══════════════ FORMS ══════════════ */
+const jenisMap = {'CDE':'ENGKEL','CDD':'DOUBLE','BV':'BLIND VAN','L300':'L300'};
+function autoFillJenis(v) { document.getElementById('fm-jenis-long').value = jenisMap[v]||''; }
+
+function savePart() {
+  const pjpp=document.getElementById('fm-pjpp').value.trim();
+  const nama=document.getElementById('fm-nama').value.trim();
+  const nopol=document.getElementById('fm-nopol').value.trim();
+  const cabang=document.getElementById('fm-cabang').value;
+  if(!pjpp||!nama||!nopol||!cabang){toast('Lengkapi field yang bertanda *','error');return;}
+  const newP={
+    id:Math.max(...DB.map(d=>d.id))+1,pjpp,cabang,
+    tgl:document.getElementById('fm-tgl').value,nama,
+    kat:document.getElementById('fm-kat').value,nopol,
+    js:document.getElementById('fm-jenis-short').value||'CDE',
+    jl:document.getElementById('fm-jenis-long').value||'ENGKEL',
+    kondisi:document.getElementById('fm-kondisi').value,
+    lokasi:document.getElementById('fm-lokasi').value||cabang,
+    ket:document.getElementById('fm-ket').value
+  };
+  DB.push(newP);
+  closeM('addPartModal');
+  ['fm-pjpp','fm-nama','fm-nopol','fm-ket','fm-lokasi','fm-jenis-long'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('fm-tgl').value=''; document.getElementById('fm-cabang').value=''; document.getElementById('fm-jenis-short').value='';
+  renderDashboard(); renderPendataan();
+  toast(`"${nama}" berhasil ditambahkan ke data!`,'success');
+}
+
+function saveSale() {
+  const partId=parseInt(document.getElementById('sale-part').value);
+  const buyer=document.getElementById('sale-buyer').value.trim();
+  const harga=parseFloat(document.getElementById('sale-harga').value)||0;
+  if(!partId||!buyer||!harga){toast('Lengkapi semua field yang wajib diisi','error');return;}
+  const p=DB.find(x=>x.id===partId);
+  salesOrders.push({id:salesOrders.length+1,partId,part:p?.nama||'—',buyer,type:document.getElementById('sale-type').value,harga,tgl:document.getElementById('sale-tgl').value,status:'Approval'});
+  closeM('addSaleModal');
+  document.getElementById('sale-buyer').value='';document.getElementById('sale-harga').value='';document.getElementById('sale-part').value='';
+  renderPenjualan();
+  toast(`Order untuk "${p?.nama}" dikirim untuk approval!`,'success');
+}
+
+function confirmDelete(id) {
+  const p=DB.find(x=>x.id===id); if(!p) return;
+  if(!confirm(`Hapus "${p.nama}" dari database?`)) return;
+  DB=DB.filter(x=>x.id!==id);
+  closeDrawer(); renderDashboard(); renderPendataan();
+  toast(`"${p.nama}" berhasil dihapus`,'error');
+}
+
+/* ══════════════ GLOBAL SEARCH ══════════════ */
+function globalSearch(q) {
+  if(!q||q.length<2) return;
+  const res=DB.filter(p=>p.nama.toLowerCase().includes(q.toLowerCase())||p.pjpp.toLowerCase().includes(q.toLowerCase())||p.nopol.toLowerCase().includes(q.toLowerCase()));
+  toast(`${res.length} hasil untuk "${q}" — buka halaman Pendataan`,'info');
+}
+
+/* ══════════════ EXPORT CSV ══════════════ */
+function exportCSV() {
+  const h=['No','No PJPP','Cabang','Tanggal Lepas Sparepart','Nama Sparepart','Kategori','Nopol','Jenis Mobil','Jenis Mobil (Lengkap)','Kondisi Sparepart','Lokasi Penyimpanan','Keterangan'];
+  const rows=DB.map((p,i)=>[i+1,p.pjpp,p.cabang,p.tgl,p.nama,p.kat,p.nopol,p.js,p.jl,p.kondisi,p.lokasi,p.ket||'']);
+  const csv=[h,...rows].map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download='BARKAS+_Indopaket_2026_Updated.csv';
+  a.click();
+  toast('Export CSV berhasil!','success');
+}
+
+/* ══════════════ MODAL & TOAST ══════════════ */
+function openM(id){document.getElementById(id).classList.add('open');}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-ov').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+function toast(msg,type='success'){
+  const ico={success:'✅',error:'❌',info:'ℹ️'}[type]||'✅';
+  const d=document.createElement('div');
+  d.className='toast'; d.innerHTML=`<span>${ico}</span><span>${msg}</span>`;
+  document.getElementById('toastWrap').appendChild(d);
+  requestAnimationFrame(()=>d.classList.add('show'));
+  setTimeout(()=>{d.classList.remove('show');setTimeout(()=>d.remove(),400);},3200);
+}
+
+/* ══════════════ INIT ══════════════ */
+// Set default sale-tgl
+document.getElementById('sale-tgl').value = new Date().toISOString().slice(0,10);
+renderDashboard();
+renderPendataan();
+</script>
+</body>
+</html>
